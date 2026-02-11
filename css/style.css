@@ -1,18 +1,35 @@
-/* Création d'une police */
+/* ==============================
+   1️⃣ Police personnalisée
+   ============================== */
+
+/* Règle spéciale (at-rule) qui importe une police locale */
 @font-face {
-    font-family: "police_titre";
+    font-family: "police_titre"; /* Nom interne utilisé dans le projet */
     src: url(../font/GaMaamli-Regular.ttf);
 }
 
-/* L'entête de la page */
-header {
-    background-color: #2e544f;
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-    height: 93vh;
+/* ==============================
+   2️⃣ Styles de base (body)
+   ============================== */
+body {
+    font-family: Arial, sans-serif; /* Police par défaut */
+    margin: 0;                      /* Supprime la marge extérieure */
+    padding: 0;                     /* Supprime les marges internes */
+    background-color: #f0f0f0;      /* Couleur de fond gris clair */
 }
 
+/* ==============================
+   3️⃣ En-tête (header)
+   ============================== */
+header {
+    background-color: #2e544f;  /* Couleur principale (vert foncé) */
+    color: #fff;                /* Texte blanc */
+    padding: 20px;
+    text-align: center;
+    height: 93vh;               /* Hauteur presque plein écran */
+}
+
+/* Titre principal avec la police personnalisée */
 header h1 {
     font-family: "police_titre";
     margin: 0;
@@ -20,49 +37,52 @@ header h1 {
     color: #f0f0f0;
 }
 
+/* Image de l’en-tête (centrée, avec marge interne) */
 header img {
     padding: 40px;
 }
 
+/* ==============================
+   4️⃣ Menu de navigation
+   ============================== */
 nav ul {
-    list-style-type: none;
+    list-style-type: none; /* Supprime les puces */
     padding: 0;
 }
 
 nav ul li {
-    display: inline;
+    display: inline;       /* Affiche les éléments sur une seule ligne */
     margin-right: 15px;
 }
 
+/* Lien stylisé (boutons arrondis) */
 nav ul li a {
     text-decoration: none;
     background-color: #f0f0f0;
-    padding: 8px 15px 8px 15px;
+    padding: 8px 15px;
     border-radius: 50px;
     color: #2e544f;
 }
 
-/* Le corp de la page */
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0;
-}
-
+/* ==============================
+   5️⃣ Zone principale (main)
+   ============================== */
 main {
-    max-width: 900px;
-    margin: 30px auto;
+    max-width: 900px; /* Largeur maximale du contenu */
+    margin: 30px auto; /* Centre la zone */
     padding: 20px;
     background-color: #fff;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-/* La section critiques */
+/* ==============================
+   6️⃣ Articles et critiques (.post)
+   ============================== */
 .post {
-    margin-bottom: 30px;
+    margin-bottom: 30px; /* Espace entre chaque article */
 }
 
+/* Organisation en flexbox pour aligner texte et image */
 .post div,
 .post ul {
     list-style-type: none;
@@ -72,6 +92,7 @@ main {
     align-items: center;
 }
 
+/* Chaque élément de la liste de jeux */
 .post ul li {
     padding: 20px;
     margin: 20px;
@@ -79,11 +100,13 @@ main {
     box-shadow: 1px 1px 15px #777676;
 }
 
+/* Images des jeux */
 .post ul img {
     width: 200px;
     height: 100px;
 }
 
+/* Paragraphe descriptif encadré */
 .post div p {
     background-color: #f0f0f0;
     line-height: 30px;
@@ -91,18 +114,22 @@ main {
     box-shadow: 1px 1px 15px #777676;
 }
 
-/* La section Contact */
+/* ==============================
+   7️⃣ Formulaire de contact (#contact)
+   ============================== */
 #contact {
     padding: 50px;
 }
 
+/* Bloc du formulaire */
 #contact fieldset {
     background-color: #2e544f;
     padding: 40px;
     width: 60%;
-    margin: 0 auto 0 auto;
+    margin: 0 auto;
 }
 
+/* Champs du formulaire (inputs et textarea) */
 #contact input,
 textarea {
     background-color: transparent;
@@ -115,6 +142,7 @@ textarea {
     margin-bottom: 5px;
 }
 
+/* Bouton d’envoi */
 #contact input[type=submit] {
     background-color: #bfbfbf;
     color: #333;
@@ -125,10 +153,12 @@ textarea {
     margin-top: 10px;
 }
 
+/* Alignement du bouton à droite */
 #contact div {
     text-align: right;
 }
 
+/* Titre du formulaire */
 #contact h2 {
     color: #f4f4f4;
     margin-bottom: 25px;
@@ -136,15 +166,18 @@ textarea {
     text-shadow: 1px 1px 2px black;
 }
 
+/* Légende encadrée */
 #contact fieldset legend {
     color: #f0f0f0;
     background-color: #2e544f;
-    padding: 10px 20px 10px 20px;
+    padding: 10px 20px;
     border-radius: 20px;
     box-shadow: 1px 1px 5px #f0f0f0;
 }
 
-/* Footer */
+/* ==============================
+   8️⃣ Pied de page (footer)
+   ============================== */
 footer {
     background-color: #333;
     color: #fff;
@@ -152,29 +185,25 @@ footer {
     padding: 20px 0;
 }
 
-/* Affichage téléphone */
+/* ==============================
+   9️⃣ Responsive Design (mobile)
+   ============================== */
 @media only screen and (max-width:768px) {
     header {
         height: 80vh;
     }
 
-    nav ul {
-        position: relative;
-    }
-
     nav ul li {
-        display: block;
-
+        display: block; /* Menu vertical */
     }
 
     nav ul li a {
         color: #fff;
         text-decoration: underline;
         background-color: transparent;
-
-
     }
 
+    /* Les articles s’empilent verticalement */
     .post div,
     .post ul {
         flex-direction: column;
